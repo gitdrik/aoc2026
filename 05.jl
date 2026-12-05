@@ -1,8 +1,9 @@
 using Random
 open("05.txt") do f
     buttons = split(readline(f))
-    function press(button, value)
+    function press(value)
         #[1->9] [*5] [/3] [2] [0->8] [*7] [bksp] [oct] [9]
+        button = rand(buttons)
         if button=="[1->9]"
             return parse(Int, replace(string(value), '1'=>'9'))
         elseif button=="[*5]"
@@ -21,27 +22,21 @@ open("05.txt") do f
             return parse(Int, string(value, base=8))
         elseif button=="[9]"
             return value*10 + 9
-        else
-            @assert false
         end
+        @assert false
     end
 
     nums = Set{Int}()
-    for a∈buttons, b∈buttons, c∈buttons
-        value = press(a, 0)
-        value = press(b, value)
-        value = press(c, value)
-        push!(nums, value)
+    for _ ∈ 1:10000
+        push!(nums, press(press(press(0))))
     end
     println("Part 1: ", sum(nums))
 
     nums = Set(0)
     for _ ∈ 1:1000000      
-        v = press(rand(buttons), rand(nums))
-        v ∈ nums && continue
+        v = press(rand(nums))
         v > 9999 && continue
         push!(nums, v)
     end
     println("Part 2: ", sum(nums))
 end
-            

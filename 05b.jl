@@ -20,16 +20,13 @@ open("05.txt") do f
             return parse(Int, string(value, base=8))
         elseif button=="[9]"
             return value*10 + 9
-        else
-            @assert false
         end
+        @assert false
     end
 
     nums = Set{Int}()
     for a∈buttons, b∈buttons, c∈buttons
-        value = press(a, 0)
-        value = press(b, value)
-        value = press(c, value)
+        value = press(a, press(b, press(c, 0)))
         push!(nums, value)
     end
     println("Part 1: ", sum(nums))
