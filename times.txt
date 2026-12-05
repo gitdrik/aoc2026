@@ -2,3 +2,5 @@ using BenchmarkTools; @btime
 01: 0.23 ms
 02: 0.02 ms
 03: 3.3 ms
+04: 
+04: 80 ms (solution b: 4.8 ms)
