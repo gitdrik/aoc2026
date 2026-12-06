@@ -1,4 +1,3 @@
-function run()
 open("06.txt") do f
     G = Dict{Int, Vector{Int}}()
     for l ∈ eachline(f)
@@ -64,5 +63,4 @@ open("06.txt") do f
     Also fits with third coordinate, all good. =#
     pos = findfirst(==(2026), M)
     println("Part 2: ", pos[1]+19,',',pos[2]+25)
-end
 end
