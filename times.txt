@@ -5,3 +5,7 @@ using BenchmarkTools; @btime
 04: 
 05: 80 ms (b: 4.8 ms)
 06: 2.4 ms
+07:
+08: 15 µs
+09:
+10: 1.6 s
