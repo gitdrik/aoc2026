@@ -8,4 +8,4 @@ using BenchmarkTools; @btime
 07:
 08: 15 µs
 09:
-10: 1.6 s
+10: 0.8 s
